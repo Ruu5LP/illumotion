@@ -5,8 +5,8 @@ const {pipeline}=require('node:stream/promises')
 const run=require('node:util').promisify(require('node:child_process').execFile)
 const feed='https://api.github.com/repositories/1520746414/releases?per_page=20'
 const targets={
- 'darwin-arm64':['Mac-arm64','Ruu Studio Lite-darwin-arm64/Ruu Studio Lite.app/Contents/MacOS/Ruu Studio Lite'],
- 'win32-x64':['Windows-x64','Ruu Studio Lite-win32-x64/Ruu Studio Lite.exe']
+ 'darwin-arm64':['Mac-arm64','IlluMotion-darwin-arm64/IlluMotion.app/Contents/MacOS/IlluMotion'],
+ 'win32-x64':['Windows-x64','IlluMotion-win32-x64/IlluMotion.exe']
 }
 const platform=process.platform+'-'+process.arch
 function parts(value){
@@ -27,7 +27,7 @@ function select(list,current,target=platform){
  const latest=candidates.sort((a,b)=>compare(version(b),version(a)))[0]
  const v=version(latest)
  if(compare(v,current)<=0)return null
- const name='Ruu-Studio-Lite-'+targets[target][0]+'.zip'
+ const name='IlluMotion-'+targets[target][0]+'.zip'
  const asset=latest.assets.find(a=>a.name===name)
  if(!/^sha256:[0-9a-f]{64}$/.test(asset?.digest)||!Number.isSafeInteger(asset.size)||asset.size<1)throw Error('asset')
  const url=new URL(asset.browser_download_url)
@@ -37,7 +37,7 @@ function select(list,current,target=platform){
  return {v,url:url.href,size:asset.size,digest:asset.digest}
 }
 async function check(current,request=fetch){
- const response=await request(feed,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'Ruu-Studio-Lite','Cache-Control':'no-cache'}})
+ const response=await request(feed,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'IlluMotion','Cache-Control':'no-cache'}})
  if(!response.ok)throw Error('feed')
  return select(await response.json(),current)
 }
@@ -88,7 +88,7 @@ function saved(app,key){
 }
 function redirect(app){
  if(!app.isPackaged||process.argv.includes('--original'))return false
- const next=saved(app,'active')
+ const next=saved(app,'active')||saved(app,'active-illumotion')
  if(!next)return false
  app.relaunch({execPath:next.exe,args:[]})
  return true
@@ -107,7 +107,9 @@ function setup(win,valid){
     if(action==='restart'){
      const result=await dialog.showMessageBox(win,{message:'v'+next.v+' に更新しますか？',detail:'マイクとOBS出力が一時停止します。配信終了後に再起動してください。',buttons:['後で','再起動して更新'],defaultId:0,cancelId:0})
      if(result.response===1){
-      await fs.promises.writeFile(path.join(root,'active'),next.id)
+      // Do not overwrite the beta.3 pointer to the compatibility launcher.
+      const key='active-illumotion'
+      await fs.promises.writeFile(path.join(root,key),next.id)
       app.relaunch({execPath:next.exe,args:[]});app.quit()
      }
     }

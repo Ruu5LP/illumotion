@@ -1,5 +1,13 @@
 const {app,BrowserWindow,ipcMain,session,dialog,shell}=require('electron')
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+// Keep the original storage partition so existing images and OBS URLs survive the rename.
+app.setName('IlluMotion')
+if(!app.commandLine.hasSwitch('user-data-dir')){
+ const profile=path.join(app.getPath('appData'),'Ruu Studio Lite')
+ fs.mkdirSync(profile,{recursive:true})
+ app.setPath('userData',profile)
+ app.setPath('sessionData',profile)
+}
 const port=18753,host='127.0.0.1:'+port,origin='http://'+host
 const files={'/':'index.html','/obs':'obs.html','/style.css':'style.css','/sample.png':'sample.png','/app.mjs':'app.mjs','/render.mjs':'render.mjs','/obs.mjs':'obs.mjs'}
 const mime={html:'text/html; charset=utf-8',css:'text/css',mjs:'text/javascript',png:'image/png'}
@@ -33,14 +41,14 @@ else app.whenReady().then(()=>{
   if(url.pathname==='/image'&&image){res.setHeader('Content-Type','image/png');return res.end(image)}
   fail()
  })
- server.on('error',()=>{dialog.showErrorBox('Ruu Studio Lite','ポート18753を使用できません。起動中のアプリを確認してください。');app.quit()})
+ server.on('error',()=>{dialog.showErrorBox('IlluMotion','ポート18753を使用できません。起動中のアプリを確認してください。');app.quit()})
  server.listen(port,'127.0.0.1',()=>{
   win=new BrowserWindow({width:1130,height:824,minWidth:880,minHeight:650,backgroundColor:'#11151e',autoHideMenuBar:true,
    webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}})
   const valid=e=>e.sender===win.webContents&&e.senderFrame===win.webContents.mainFrame&&e.senderFrame.url===origin+'/'
   updates.setup(win,valid)
   ipcMain.handle('info',e=>valid(e)?{url:origin+'/obs?key='+token,version:app.getVersion()}:null)
-  ipcMain.handle('release',e=>{if(valid(e))return shell.openExternal('https://github.com/Ruu5LP/ruu-studio-lite/releases')})
+  ipcMain.handle('release',e=>{if(valid(e))return shell.openExternal('https://github.com/Ruu5LP/illumotion/releases')})
   ipcMain.on('frame',(e,pose,bytes)=>{
    if(!valid(e))return
    if(bytes){image=Buffer.from(bytes);serial++}

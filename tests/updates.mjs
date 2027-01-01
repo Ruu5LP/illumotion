@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import updates from '../app/updates.cjs'
 const release=v=>({tag_name:'v'+v,assets:['Mac-arm64','Windows-x64'].map(os=>{
- const name='Ruu-Studio-Lite-'+os+'.zip'
+ const name='IlluMotion-'+os+'.zip'
  return {name,browser_download_url:'https://github.com/Ruu5LP/example/releases/download/v'+v+'/'+name,digest:'sha256:'+'a'.repeat(64),size:3}
 })})
 test('stable and beta order, drafts, platform',()=>{

@@ -1,5 +1,5 @@
 {
-  "name":"ruu-studio-lite-dev","private":true,
+  "name":"illumotion-dev","private":true,
   "scripts":{"start":"electron app","test":"node --test tests/*.mjs","build":"node build.mjs"},
   "devDependencies":{"@electron/packager":"20.3.1","electron":"45.8.2"}
 }

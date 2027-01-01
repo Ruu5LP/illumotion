@@ -37,3 +37,4 @@ meter{width:100%;margin-top:10px;height:10px}
 
 #square{container-type:size}.pin:not([data-point="neck"]):before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--w);height:var(--h);border:1px dashed white;box-shadow:0 0 0 1px #20313daa;border-radius:50%;pointer-events:none}
 #updateState{font-size:12px;color:var(--mint)}
+.brand{gap:0}.brand i{margin-right:10px}.brand small{margin-left:10px}
