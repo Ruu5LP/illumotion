@@ -3,7 +3,8 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const port=18753,host='127.0.0.1:'+port,origin='http://'+host
 const files={'/':'index.html','/obs':'obs.html','/style.css':'style.css','/sample.png':'sample.png','/app.mjs':'app.mjs','/render.mjs':'render.mjs','/obs.mjs':'obs.mjs'}
 const mime={html:'text/html; charset=utf-8',css:'text/css',mjs:'text/javascript',png:'image/png'}
-if(!app.requestSingleInstanceLock())app.quit()
+const updates=require('./updates.cjs')
+if(updates.redirect(app)||!app.requestSingleInstanceLock())app.quit()
 else app.whenReady().then(()=>{
  const folder=app.getPath('userData'),keyFile=path.join(folder,'obs-key')
  if(!fs.existsSync(keyFile))fs.writeFileSync(keyFile,crypto.randomBytes(24).toString('hex'),{mode:0o600})
@@ -37,6 +38,7 @@ else app.whenReady().then(()=>{
   win=new BrowserWindow({width:1130,height:824,minWidth:880,minHeight:650,backgroundColor:'#11151e',autoHideMenuBar:true,
    webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}})
   const valid=e=>e.sender===win.webContents&&e.senderFrame===win.webContents.mainFrame&&e.senderFrame.url===origin+'/'
+  updates.setup(win,valid)
   ipcMain.handle('info',e=>valid(e)?{url:origin+'/obs?key='+token,version:app.getVersion()}:null)
   ipcMain.handle('release',e=>{if(valid(e))return shell.openExternal('https://github.com/Ruu5LP/ruu-studio-lite/releases')})
   ipcMain.on('frame',(e,pose,bytes)=>{

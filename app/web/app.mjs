@@ -167,3 +167,23 @@ if(stored&&!stored.original&&stored.sampleVersion!==2){
 await load(stored?.original||null,stored?.config)
 if(!art)await load(null)
 requestAnimationFrame(tick)
+
+if(bridge.update){
+ const button=$('upgrade'),status=$('updateState')
+ const labels={check:'更新を確認',download:'ダウンロード',restart:'再起動して更新'}
+ let task='status'
+ bridge.progress(n=>{status.textContent=n===100?'検証・展開中…':n+'%'})
+ async function runUpdate(){
+  button.disabled=true
+  status.textContent=task==='check'?'確認中…':task==='download'?'取得中…':''
+  try{
+   const result=await bridge.update(task)
+   task=result.action||'check'
+   status.textContent=result.text||'v'+info.version
+  }catch{task='check';status.textContent='更新できませんでした'}
+  button.textContent=labels[task]
+  button.disabled=false
+ }
+ button.onclick=runUpdate
+ runUpdate()
+}

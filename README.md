@@ -2,11 +2,11 @@
 
 1枚の立ち絵とマイクで、口パク、まばたき、声に合わせた首の動きをOBSへ出力するデスクトップアプリです。アカウント登録は不要です。
 
-**0.1.0 β2**　[Mac 版（Appleシリコン）](https://github.com/Ruu5LP/ruu-studio-lite/releases/download/v0.1.0-beta.2/Ruu-Studio-Lite-Mac-arm64.zip) ／ [Windows 版（x64）](https://github.com/Ruu5LP/ruu-studio-lite/releases/download/v0.1.0-beta.2/Ruu-Studio-Lite-Windows-x64.zip)
+**0.1.0 β3**　[Mac 版（Appleシリコン）](https://github.com/Ruu5LP/ruu-studio-lite/releases/download/v0.1.0-beta.3/Ruu-Studio-Lite-Mac-arm64.zip) ／ [Windows 版（x64）](https://github.com/Ruu5LP/ruu-studio-lite/releases/download/v0.1.0-beta.3/Ruu-Studio-Lite-Windows-x64.zip)
 
 ZIPを展開し、フォルダ内の Ruu Studio Lite を起動してください。Mac版は未公証、Windows版は未署名・実機未検証です。OSの警告が出ることがあります。配布元とリリースの SHA256.txt を確認してください。
 
-![Ruu Studio Lite](preview.png)
+![ミントの口パクとまばたきのデモ](preview.gif)
 
 ## まず動かす
 
@@ -24,7 +24,9 @@ ZIPを展開し、フォルダ内の Ruu Studio Lite を起動してください
 
 最後の画像と設定はこのPCのアプリ内に保存されます。「サンプルに戻す」で現在の登録を置き換えられます。マイク音声は音量の計算に使い、録音・送信しません。画像と動きは端末内のブラウザソース用サーバー（127.0.0.1、ポート18753）に渡します。接続キーを含むURLは公開しないでください。配信前にプレビューを確認してください。
 
-「配布ページ」は外部ブラウザでGitHubを開きます。更新時はアプリを終了し、新しいZIPを展開してください。
+β2以前からは、上のZIPを展開してβ3を起動してください。β3からは「更新を確認」→「ダウンロード」→「再起動して更新」で新しいβ版や正式版に切り替えられます。配信終了後に再起動し、OBSのブラウザソースを再読み込みしてください。
+
+更新確認時にGitHubへ接続します。ログインは不要です。ダウンロードしたZIPのサイズとSHA-256をGitHubの配布情報と照合してから、アプリのユーザーデータ内に展開します。元のアプリからも次回は新版が開きます。元の版を直接起動するには --original を指定してください。手動更新には「配布ページ」を使えます。
 
 ## 開発
 
