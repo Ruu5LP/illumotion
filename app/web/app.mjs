@@ -23,7 +23,7 @@ function save(){
  if(!db)return tell('この環境では設定を保存できません。')
  const tx=db.transaction('avatar','readwrite')
  tx.onabort=()=>tell('保存できませんでした。空き容量をご確認ください。')
- tx.objectStore('avatar').put({original,config},'current')
+ tx.objectStore('avatar').put({original,config,sampleVersion:2},'current')
 }
 const ranges=['eye','height','lip','amount','sense']
 function sync(){
@@ -87,7 +87,7 @@ async function load(file,stored){
  try{
   if(file&&(!['image/png','image/webp','image/jpeg'].includes(file.type)||file.size>20*1024*1024))throw Error()
   const img=new Image()
-  img.src=file?(url=URL.createObjectURL(file)):'/sample.svg'
+  img.src=file?(url=URL.createObjectURL(file)):'/sample.png'
   await img.decode()
   if(img.naturalWidth*img.naturalHeight>48000000)throw Error()
   const c=document.createElement('canvas');c.width=c.height=1080
@@ -160,6 +160,10 @@ function tick(t){
  draw(art,config,pose);bridge.frame({config,pose},bytes);bytes=null
 }
 const stored=await read()
+if(stored&&!stored.original&&stored.sampleVersion!==2){
+ const {amount,sense,blink}=stored.config
+ stored.config={...defaults(),amount,sense,blink}
+}
 await load(stored?.original||null,stored?.config)
 if(!art)await load(null)
 requestAnimationFrame(tick)

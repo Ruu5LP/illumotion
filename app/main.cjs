@@ -1,8 +1,8 @@
 const {app,BrowserWindow,ipcMain,session,dialog,shell}=require('electron')
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const port=18753,host='127.0.0.1:'+port,origin='http://'+host
-const files={'/':'index.html','/obs':'obs.html','/style.css':'style.css','/sample.svg':'sample.svg','/app.mjs':'app.mjs','/render.mjs':'render.mjs','/obs.mjs':'obs.mjs'}
-const mime={html:'text/html; charset=utf-8',css:'text/css',mjs:'text/javascript',svg:'image/svg+xml'}
+const files={'/':'index.html','/obs':'obs.html','/style.css':'style.css','/sample.png':'sample.png','/app.mjs':'app.mjs','/render.mjs':'render.mjs','/obs.mjs':'obs.mjs'}
+const mime={html:'text/html; charset=utf-8',css:'text/css',mjs:'text/javascript',png:'image/png'}
 if(!app.requestSingleInstanceLock())app.quit()
 else app.whenReady().then(()=>{
  const folder=app.getPath('userData'),keyFile=path.join(folder,'obs-key')
