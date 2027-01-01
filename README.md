@@ -6,9 +6,9 @@
 
 **0.1.0 β4**　[Mac 版（Appleシリコン）](https://github.com/Ruu5LP/illumotion/releases/download/v0.1.0-beta.4/IlluMotion-Mac-arm64.zip) ／ [Windows 版（x64）](https://github.com/Ruu5LP/illumotion/releases/download/v0.1.0-beta.4/IlluMotion-Windows-x64.zip)
 
-ZIPを展開し、フォルダ内の IlluMotion を起動してください。Mac版は未公証、Windows版は未署名・実機未検証です。OSの警告が出ることがあります。配布元とリリースの SHA256.txt を確認してください。
+![IlluMotionの動作テスト。左でミントが口パクとまばたきをし、右の音量メーターが連動します](preview.gif)
 
-![ミントの口パクとまばたきのデモ](preview.gif)
+ZIPを展開し、フォルダ内の IlluMotion を起動してください。Mac版は未公証、Windows版は未署名・実機未検証です。OSの警告が出ることがあります。配布元とリリースの SHA256.txt を確認してください。
 
 ## まず動かす
 
